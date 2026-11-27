@@ -1009,6 +1009,223 @@
       border-radius: 999px;
     }
 
+    /* Honors & Awards Spotlight Card */
+    .honor-spotlight {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(212, 163, 89, 0.22);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .honor-thumb {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 11;
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      background: linear-gradient(135deg, #5c1f24 0%, #3a1216 100%);
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .honor-thumb:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .honor-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+
+    .honor-thumb-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--gold);
+    }
+
+    .honor-thumb-fallback span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .honor-thumb-fallback small {
+      font-size: 0.68rem;
+      color: #f7f4ef;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .honor-content-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .honor-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-on-dark);
+      margin-bottom: 6px;
+    }
+
+    .honor-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .honor-desc {
+      font-size: 0.85rem;
+      color: var(--text-on-dark-muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .honor-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      transition: gap var(--transition);
+    }
+
+    .honor-btn:hover {
+      gap: 10px;
+    }
+
+    .honor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .honor-view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--gold);
+      color: var(--bg-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .honor-view-btn:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 163, 89, 0.25);
+    }
+
+    /* Full-Screen Certificate Lightbox */
+    .cert-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: rgba(10, 9, 8, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .cert-lightbox.open {
+      display: flex;
+      animation: mobilePageFade 0.22s ease;
+    }
+
+    .cert-lightbox-inner {
+      position: relative;
+      max-width: 1020px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cert-lightbox-close {
+      position: fixed;
+      top: 18px;
+      inset-inline-end: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      color: var(--text-on-dark);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .cert-lightbox-close:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .cert-lightbox-img {
+      max-width: 100%;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(212, 163, 89, 0.55);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    .cert-lightbox-fallback {
+      display: none;
+      padding: 32px 24px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(212, 163, 89, 0.5);
+      background: var(--bg-dark-elevated);
+      color: var(--text-on-dark-muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .cert-lightbox-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .honor-spotlight {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ==================== INTERACTIVE SKILLS MATRIX ==================== */
     .skills-section {
       padding: 42px 0 60px;
@@ -1601,19 +1818,19 @@
         min-height: calc(100vh - 156px);
       }
 
-      /* الشريط السفلي */
+      /* الشريط السفلي - 4 أزرار مريحة */
       .mobile-bottom-nav {
         position: fixed;
         bottom: 0;
         inset-inline: 0;
         z-index: 1500;
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 2px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
         background: rgba(20, 19, 17, 0.96);
         backdrop-filter: blur(14px);
         border-top: 1px solid rgba(212, 163, 89, 0.32);
-        padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+        padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
         box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
       }
 
@@ -1623,17 +1840,17 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        padding: 8px 2px;
+        gap: 5px;
+        padding: 9px 6px;
         border-radius: 10px;
         color: var(--text-on-dark-muted);
-        font-size: 0.66rem;
+        font-size: 0.74rem;
         font-weight: 700;
         transition: color var(--transition), background-color var(--transition);
       }
 
       html[dir="ltr"] .bottom-nav-btn {
-        font-size: 0.62rem;
+        font-size: 0.7rem;
       }
 
       .bottom-nav-btn svg {
@@ -1721,7 +1938,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#home" class="brand" aria-label="كهلان الجبر">
-        <span class="brand-mark" id="brandMark">KA.</span>
+        <span class="brand-mark" id="brandMark" dir="ltr">KA.</span>
         <span class="brand-text">
           <span class="brand-name" data-i18n="brandName">كهلان الجبر</span>
           <span class="brand-sub" data-i18n="brandSub">إدارة الأعمال الدولية</span>
@@ -1731,10 +1948,8 @@
       <nav aria-label="التنقل الرئيسي">
         <ul class="nav-links" id="navLinks">
           <li><a href="#home" class="active" data-i18n="navHome">الرئيسية</a></li>
-          <li><a href="#focus" data-i18n="navFocus">مجالات التركيز</a></li>
-          <li><a href="#projects" data-i18n="navProjects">المشاريع</a></li>
-          <li><a href="#experience" data-i18n="navExperience">الخبرات</a></li>
-          <li><a href="#skills" data-i18n="navSkills">المهارات</a></li>
+          <li><a href="#projects" data-i18n="navProjects">المشاريع والمهارات</a></li>
+          <li><a href="#experience" data-i18n="navExperience">الخبرات والشهادات</a></li>
           <li><a href="#contact" data-i18n="navContact">تواصل معي</a></li>
         </ul>
       </nav>
@@ -2096,9 +2311,9 @@
               <article class="exp-card">
                 <div class="exp-top">
                   <h3 class="exp-role" data-i18n="exp3Role">نائب رئيس التخطيط</h3>
-                  <span class="exp-badge" data-i18n="exp3Badge">3 سنوات و5 أشهر</span>
+                  <span class="exp-badge" data-i18n="presentBadge">حالياً</span>
                 </div>
-                <div class="exp-meta" data-i18n="exp3Meta">يوليو 2023 – الحاضر · نادي الأعمال LIU · صنعاء</div>
+                <div class="exp-meta" data-i18n="exp3Meta">يوليو 2023 – الحاضر · 3 سنوات و5 أشهر · نادي الأعمال LIU</div>
                 <p class="exp-desc" data-i18n="exp3Desc">
                   قيادة تخطيط وتنسيق الفعاليات وورش العمل لطلاب إدارة الأعمال وإدارة فرق العمل متعددة التخصصات.
                 </p>
@@ -2123,6 +2338,45 @@
                   <span class="exp-tag" data-i18n="tagPresentations">مهارات العرض</span>
                 </div>
               </article>
+            </div>
+          </div>
+
+          <!-- Honors & Awards: 2026 Graduation Ceremony Certificate -->
+          <div class="honor-spotlight">
+            <div class="honor-thumb" data-open-cert-full role="button" tabindex="0" aria-label="عرض الشهادة بالحجم الكامل">
+              <!-- ضع مسار صورة الشهادة (مثلاً certificate-2026.jpg) هنا في src -->
+              <img
+                id="certThumbImg"
+                src="certificate-2026.jpg"
+                alt="Certificate of Appreciation – 2026 Graduation Ceremony"
+                onerror="this.style.display='none';"
+              />
+              <div class="honor-thumb-fallback">
+                <span>Certificate</span>
+                <small>LIU Yemen · Nov 2026</small>
+              </div>
+            </div>
+
+            <div>
+              <div class="honor-content-top">
+                <span class="eyebrow eyebrow--on-dark" style="margin-bottom:0;" data-i18n="honorEyebrow">التكريمات والشهادات</span>
+                <span class="exp-badge" data-i18n="honorDateBadge">نوفمبر 2026</span>
+              </div>
+              <h3 class="honor-title" data-i18n="honorTitle">شهادة تقدير — حفل التخرج 2026</h3>
+              <div class="honor-meta" data-i18n="honorIssuer">صادرة عن الجامعة اللبنانية الدولية (LIU اليمن) · عضو فريق التخرج</div>
+              <p class="honor-desc" data-i18n="honorDesc">
+                تكريم تقديراً للتفاني المتميز والالتزام والمساهمة القيّمة كعضو في فريق تنظيم ودعم حفل التخرج لعام 2026 في الجامعة اللبنانية الدولية – اليمن.
+              </p>
+              <div class="honor-actions">
+                <button type="button" class="honor-view-btn" data-open-cert-full>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span data-i18n="honorViewFull">عرض الشهادة كاملة</span>
+                </button>
+                <button type="button" class="honor-btn" data-project="cert2026">
+                  <span data-i18n="honorBtn">عرض التفاصيل</span>
+                  <span class="arrow-char">←</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -2181,7 +2435,7 @@
       <div class="footer-grid">
         <div>
           <div class="brand">
-            <span class="brand-mark" id="footerBrandMark">KA.</span>
+            <span class="brand-mark" id="footerBrandMark" dir="ltr">KA.</span>
             <span class="brand-text">
               <span class="brand-name" data-i18n="brandName">كهلان الجبر</span>
               <span class="brand-sub" data-i18n="brandSub">إدارة الأعمال الدولية</span>
@@ -2266,31 +2520,21 @@
     </div>
   </footer>
 
-  <!-- ==================== MOBILE BOTTOM NAVBAR ==================== -->
+  <!-- ==================== MOBILE BOTTOM NAVBAR (4 CLEAN TABS) ==================== -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="التنقل بين الصفحات في الموبايل">
     <button class="bottom-nav-btn active" data-page-target="home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span data-i18n="mbNavHome">الرئيسية</span>
     </button>
 
-    <button class="bottom-nav-btn" data-page-target="focus">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-      <span data-i18n="mbNavFocus">التركيز</span>
-    </button>
-
     <button class="bottom-nav-btn" data-page-target="projects">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-      <span data-i18n="mbNavProjects">المشاريع</span>
+      <span data-i18n="mbNavProjects">الأعمال</span>
     </button>
 
     <button class="bottom-nav-btn" data-page-target="experience">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
       <span data-i18n="mbNavExp">الخبرات</span>
-    </button>
-
-    <button class="bottom-nav-btn" data-page-target="skills">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      <span data-i18n="mbNavSkills">المهارات</span>
     </button>
 
     <button class="bottom-nav-btn" data-page-target="contact">
@@ -2365,6 +2609,26 @@
     </div>
   </div>
 
+  <!-- ==================== FULL-SCREEN CERTIFICATE LIGHTBOX ==================== -->
+  <div class="cert-lightbox" id="certLightbox" role="dialog" aria-modal="true" aria-labelledby="certLightboxCaption">
+    <button type="button" class="cert-lightbox-close" id="closeCertLightbox" aria-label="Close">✕</button>
+    <div class="cert-lightbox-inner">
+      <img
+        id="certLightboxImg"
+        class="cert-lightbox-img"
+        src="certificate-2026.jpg"
+        alt="Certificate of Appreciation – 2026 Graduation Ceremony"
+        onerror="this.style.display='none'; document.getElementById('certLightboxFallback').style.display='block';"
+      />
+      <div class="cert-lightbox-fallback" id="certLightboxFallback">
+        Certificate image not found yet. Place <strong>certificate-2026.jpg</strong> in the same folder as this HTML file.
+      </div>
+      <p class="cert-lightbox-caption" id="certLightboxCaption" data-i18n="certCaption">
+        شهادة تقدير — حفل التخرج 2026 · الجامعة اللبنانية الدولية (LIU اليمن)
+      </p>
+    </div>
+  </div>
+
   <script>
     // ==================== BILINGUAL DICTIONARY (ARABIC DEFAULT + ENGLISH) ====================
     let currentLang = 'ar';
@@ -2376,17 +2640,23 @@
         brandSub: 'إدارة الأعمال الدولية',
         navHome: 'الرئيسية',
         navFocus: 'مجالات التركيز',
-        navProjects: 'المشاريع',
-        navExperience: 'الخبرات',
+        navProjects: 'المشاريع والمهارات',
+        navExperience: 'الخبرات والشهادات',
         navSkills: 'المهارات',
         navContact: 'تواصل معي',
         navCta: 'لنتواصل',
         mbNavHome: 'الرئيسية',
-        mbNavFocus: 'التركيز',
-        mbNavProjects: 'المشاريع',
+        mbNavProjects: 'الأعمال',
         mbNavExp: 'الخبرات',
-        mbNavSkills: 'المهارات',
         mbNavContact: 'تواصل',
+        honorEyebrow: 'التكريمات والشهادات',
+        honorDateBadge: 'نوفمبر 2026',
+        honorTitle: 'شهادة تقدير — حفل التخرج 2026',
+        honorIssuer: 'صادرة عن الجامعة اللبنانية الدولية (LIU اليمن) · عضو فريق التخرج',
+        honorDesc: 'تكريم تقديراً للتفاني المتميز والالتزام والمساهمة القيّمة كعضو في فريق تنظيم ودعم حفل التخرج لعام 2026 في الجامعة اللبنانية الدولية – اليمن.',
+        honorViewFull: 'عرض الشهادة كاملة',
+        honorBtn: 'عرض التفاصيل',
+        certCaption: 'شهادة تقدير — حفل التخرج 2026 · الجامعة اللبنانية الدولية (LIU اليمن)',
         heroKicker: 'سلاسل الإمداد <span class="gold-text">والعمليات</span> • التجارة الدولية',
         heroTitle: 'تحريك البضائع.<br />إدارة الموارد.<br />بناء كفاءة<br /><span class="gold-text">عالمية.</span>',
         heroBio: 'طالب في السنة النهائية لتخصص إدارة الأعمال الدولية بالجامعة اللبنانية الدولية (LIU اليمن - دفعة 2027)، شغوف بكيفية إدارة الموارد وتشغيل الأعمال بكفاءة عبر الحدود في مجالات سلاسل الإمداد والعمليات والتجارة الدولية.',
@@ -2437,14 +2707,13 @@
         expSub: '3 سنوات و5 أشهر من المسؤوليات المتدرجة في التخطيط، التدريب، وتنظيم الفعاليات الجامعية في صنعاء، اليمن.',
         presentBadge: 'حالياً',
         exp1Role: 'عضو لجنة حفل التخرج',
-        exp1Meta: 'يونيو 2026 – الحاضر · دوام كامل · حضورياً',
+        exp1Meta: 'يونيو 2026 – الحاضر · 6 أشهر · دوام كامل · حضورياً',
         exp1Desc: 'عضو أساسي في لجنة حفل التخرج بالجامعة اللبنانية الدولية، للمساهمة في تنظيم وتنسيق الحدث من مرحلة التخطيط حتى التنفيذ.',
         exp2Role: 'مدرب ومنظم ورش عمل',
-        exp2Meta: 'مايو 2026 – الحاضر · دوام كامل · نادي الأعمال',
+        exp2Meta: 'مايو 2026 – الحاضر · 7 أشهر · دوام كامل · نادي الأعمال',
         exp2Desc: 'مدرب في ورشة "بناء القدرة على التكيف الشخصي والتميز الواثق" لتقديم جلسات في تحسين لينكدإن والتواصل ومهارات العرض.',
         exp3Role: 'نائب رئيس التخطيط',
-        exp3Badge: '3 سنوات و5 أشهر',
-        exp3Meta: 'يوليو 2023 – الحاضر · نادي الأعمال LIU · صنعاء',
+        exp3Meta: 'يوليو 2023 – الحاضر · 3 سنوات و5 أشهر · نادي الأعمال LIU',
         exp3Desc: 'قيادة تخطيط وتنسيق الفعاليات وورش العمل لطلاب إدارة الأعمال وإدارة فرق العمل متعددة التخصصات.',
         exp4Role: 'منسق الملكية الفكرية',
         exp4Badge: 'يوليو 2024',
@@ -2507,17 +2776,23 @@
         brandSub: "Int'l Business",
         navHome: 'Home',
         navFocus: 'Focus Areas',
-        navProjects: 'Projects',
+        navProjects: 'Portfolio',
         navExperience: 'Experience',
         navSkills: 'Skills',
         navContact: 'Contact',
         navCta: "Let's Talk",
         mbNavHome: 'Home',
-        mbNavFocus: 'Focus',
-        mbNavProjects: 'Projects',
+        mbNavProjects: 'Portfolio',
         mbNavExp: 'Experience',
-        mbNavSkills: 'Skills',
         mbNavContact: 'Contact',
+        honorEyebrow: 'Honors & Awards',
+        honorDateBadge: 'Nov 2026',
+        honorTitle: 'Certificate of Appreciation – 2026 Graduation Ceremony',
+        honorIssuer: 'Issued by Lebanese International University (LIU) – Yemen · Graduation Team Member',
+        honorDesc: 'Recognized for outstanding dedication, commitment, and valuable contribution as a Graduation Team Member in organizing and supporting the 2026 Graduation Ceremony at Lebanese International University – Yemen.',
+        honorViewFull: 'View Full Certificate',
+        honorBtn: 'View Details',
+        certCaption: 'Certificate of Appreciation – 2026 Graduation Ceremony · LIU Yemen',
         heroKicker: 'Supply Chain <span class="gold-text">&amp; Operations</span> • Int\'l Trade',
         heroTitle: 'Moving Goods.<br />Managing Resources.<br />Building Global<br /><span class="gold-text">Efficiency.</span>',
         heroBio: 'Aspiring supply chain and operations professional in my final year of International Business Management at Lebanese International University (LIU Yemen, Class of 2027) — passionate about how businesses operate efficiently across borders.',
@@ -2568,14 +2843,13 @@
         expSub: "3 years and 5 months of progressive responsibility across event planning, workshop training, and university governance in Sana'a, Yemen.",
         presentBadge: 'Present',
         exp1Role: 'Committee Member — Graduation Ceremony',
-        exp1Meta: 'Jun 2026 – Present · Full-time · On-site',
+        exp1Meta: 'Jun 2026 – Present · 6 mos · Full-time · On-site',
         exp1Desc: "Core member of LIU Yemen's Graduation Ceremony Committee, organizing and coordinating event logistics from planning through execution.",
         exp2Role: 'Trainer & Organizer',
-        exp2Meta: 'May 2026 – Present · Full-time · LIU Business Club',
+        exp2Meta: 'May 2026 – Present · 7 mos · Full-time · LIU Business Club',
         exp2Desc: 'Trainer for "Building Personal Adaptability and Confident Excellence" workshop—delivering sessions on LinkedIn optimization, communication, and presentation skills.',
         exp3Role: 'Vice President of Planning',
-        exp3Badge: '3 Yrs 5 Mos',
-        exp3Meta: "Jul 2023 – Present · LIU Business Club · Sana'a",
+        exp3Meta: 'Jul 2023 – Present · 3 yrs 5 mos · LIU Business Club',
         exp3Desc: 'Led planning and coordination of events and workshops for business students while managing cross-functional teams.',
         exp4Role: 'Intellectual Property Coordinator',
         exp4Badge: 'Jul 2024',
@@ -2740,6 +3014,28 @@
           ]
         }
       },
+      cert2026: {
+        ar: {
+          pill: 'شهادة تقدير · نوفمبر 2026',
+          title: 'شهادة تقدير — حفل التخرج 2026 (LIU اليمن)',
+          text: 'مُنحت للطالب كهلان سليم صالح الجبر تقديراً لتفانيه المتميز والتزامه ومساهمته القيّمة كعضو مشارك في فريق تنظيم ودعم حفل التخرج لعام 2026 بالجامعة اللبنانية الدولية – اليمن.',
+          highlights: [
+            'الجهة المانحة: الجامعة اللبنانية الدولية (LIU) – اليمن · نوفمبر 2026',
+            'الدور: عضو فريق التخرج المشارك (Graduation Team Member)',
+            'معتمدة من: رئيس الجامعة د. رضا حازمي، الأمين العام أ. خالد الأمير، ومدير شؤون الطلاب إلياس الخميسي'
+          ]
+        },
+        en: {
+          pill: 'Certificate of Appreciation · Nov 2026',
+          title: '2026 Graduation Ceremony — LIU Yemen',
+          text: 'Proudly presented to Kahlan Saleem Saleh Algabr in recognition of outstanding dedication, commitment, and valuable contribution as a Graduation Team Member in organizing and supporting the 2026 Graduation Ceremony at Lebanese International University – Yemen.',
+          highlights: [
+            'Issued by: Lebanese International University (LIU) – Yemen · Nov 2026',
+            'Role: Participating Team — Graduation Team Member',
+            'Signed by: LIU-Yemen President Dr. Rida Hazimi, Secretary General Mr. Khaled Al.Ameer & Student Center Manager Elyas Al-Khamesi'
+          ]
+        }
+      },
       journey: {
         ar: {
           pill: 'الملخص التنفيذي',
@@ -2851,8 +3147,17 @@
         }
       });
 
+      const navGroupMap = {
+        home: 'home',
+        focus: 'home',
+        projects: 'projects',
+        skills: 'projects',
+        experience: 'experience',
+        contact: 'contact'
+      };
+      const mappedId = navGroupMap[currentId] || 'home';
       navAnchors.forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`);
+        a.classList.toggle('active', a.getAttribute('href') === `#${mappedId}`);
       });
     }, { passive: true });
 
@@ -3114,29 +3419,72 @@
       });
     });
 
+    // Full-Screen Certificate Lightbox
+    const certLightbox = document.getElementById('certLightbox');
+    const closeCertLightbox = document.getElementById('closeCertLightbox');
+
+    function openCertFullscreen() {
+      const thumbImg = document.getElementById('certThumbImg');
+      const fullImg = document.getElementById('certLightboxImg');
+      if (thumbImg && fullImg && thumbImg.getAttribute('src')) {
+        fullImg.src = thumbImg.getAttribute('src');
+      }
+      certLightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertFullscreen() {
+      certLightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-cert-full]').forEach(el => {
+      el.addEventListener('click', openCertFullscreen);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCertFullscreen();
+        }
+      });
+    });
+
+    closeCertLightbox.addEventListener('click', closeCertFullscreen);
+    certLightbox.addEventListener('click', (e) => {
+      if (e.target === certLightbox || e.target.classList.contains('cert-lightbox-inner')) {
+        closeCertFullscreen();
+      }
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         infoModal.classList.remove('open');
         contactModal.classList.remove('open');
+        closeCertFullscreen();
       }
     });
 
-    // ==================== MOBILE PAGED NAVIGATION CONTROLLER ====================
+    // ==================== MOBILE 4-PAGE NAVIGATION CONTROLLER ====================
     const mobilePageGroups = {
-      home: [document.getElementById('home')],
-      focus: [document.getElementById('focus'), document.querySelector('.metrics-wrapper')],
-      projects: [document.getElementById('projects')],
+      home: [document.getElementById('home'), document.getElementById('focus'), document.querySelector('.metrics-wrapper')],
+      projects: [document.getElementById('projects'), document.getElementById('skills')],
       experience: [document.getElementById('experience')],
-      skills: [document.getElementById('skills')],
       contact: [document.getElementById('contact'), document.querySelector('.site-footer')]
+    };
+
+    const sectionToPageMap = {
+      home: 'home',
+      focus: 'home',
+      projects: 'projects',
+      skills: 'projects',
+      experience: 'experience',
+      contact: 'contact'
     };
 
     const bottomNavBtns = document.querySelectorAll('.bottom-nav-btn');
 
-    function setMobilePage(pageKey) {
+    function setMobilePage(pageKey, scrollTargetId = null) {
       if (!mobilePageGroups[pageKey]) return;
 
-      // إخفاء جميع الأقسام والفوتر ثم إظهار الصفحة المختارة فقط
       Object.values(mobilePageGroups).flat().forEach(el => {
         if (el) el.classList.remove('mobile-page-active');
       });
@@ -3146,10 +3494,7 @@
           el.classList.add('mobile-page-active');
           el.querySelectorAll('.reveal').forEach(r => r.classList.add('visible'));
           el.querySelectorAll('.count-up').forEach(counter => {
-            if (!counter.dataset.animated) {
-              counter.dataset.animated = 'true';
-              counter.textContent = counter.dataset.target;
-            }
+            counter.textContent = counter.dataset.target;
           });
         }
       });
@@ -3159,7 +3504,12 @@
       });
 
       if (window.innerWidth <= 860) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (scrollTargetId && scrollTargetId !== pageKey) {
+          const subEl = document.getElementById(scrollTargetId);
+          if (subEl) subEl.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
     }
 
@@ -3167,14 +3517,14 @@
       btn.addEventListener('click', () => setMobilePage(btn.dataset.pageTarget));
     });
 
-    // أي رابط داخلي داخل الصفحة (مثل "استكشف أعمالي" أو "استعرض المهارات") ينقلك لصفحته في وضع الموبايل
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', (e) => {
         if (window.innerWidth <= 860) {
-          const targetKey = anchor.getAttribute('href').replace('#', '');
-          if (mobilePageGroups[targetKey]) {
+          const rawId = anchor.getAttribute('href').replace('#', '');
+          const mappedPage = sectionToPageMap[rawId];
+          if (mappedPage) {
             e.preventDefault();
-            setMobilePage(targetKey);
+            setMobilePage(mappedPage, rawId);
           }
         }
       });
