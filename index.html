@@ -1253,6 +1253,71 @@
       color: #827c73;
     }
 
+    .agency-credit {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .agency-credit-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .agency-brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      color: var(--gold);
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .agency-brand-link:hover {
+      background: rgba(212, 163, 89, 0.14);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .agency-logo {
+      height: 20px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .agency-wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(31, 122, 76, 0.16);
+      border: 1px solid rgba(46, 184, 114, 0.35);
+      color: #6ee7a8;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .agency-wa-link:hover {
+      background: rgba(31, 122, 76, 0.3);
+      border-color: #6ee7a8;
+      transform: translateY(-1px);
+    }
+
     /* ==================== MODALS ==================== */
     .modal-backdrop {
       position: fixed;
@@ -2183,6 +2248,21 @@
         <span data-i18n="footerCopy">© 2026 كهلان الجبر. جميع الحقوق محفوظة.</span>
         <span data-i18n="footerTag">إدارة الأعمال الدولية • سلاسل الإمداد والعمليات</span>
       </div>
+
+      <div class="agency-credit">
+        <div class="agency-credit-left">
+          <span data-i18n="creditBy">تصميم وتطوير:</span>
+          <a href="https://bestryful.com" target="_blank" rel="noopener noreferrer" class="agency-brand-link" dir="ltr">
+            <img src="bestryful-log.png" alt="Bestryful Logo" class="agency-logo" onerror="this.style.display='none'" />
+            <span>bestryful.com</span>
+          </a>
+        </div>
+
+        <a href="https://wa.me/967715172880" target="_blank" rel="noopener noreferrer" class="agency-wa-link" dir="ltr" aria-label="WhatsApp Bestryful">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>+967715172880</span>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -2402,6 +2482,7 @@
         footerEdu: 'الجامعة اللبنانية الدولية (دفعة 2027)',
         footerCopy: '© 2026 كهلان الجبر. جميع الحقوق محفوظة.',
         footerTag: 'إدارة الأعمال الدولية • سلاسل الإمداد والعمليات',
+        creditBy: 'تصميم وتطوير:',
         modalDiscussBtn: 'ناقش هذا العمل معي',
         contactModalPill: 'فرص التدريب والتعاون',
         contactModalTitle: 'تواصل مع كهلان الجبر',
@@ -2532,6 +2613,7 @@
         footerEdu: 'Lebanese International University (2027)',
         footerCopy: '© 2026 Kahlan Al-Gabr. All Rights Reserved.',
         footerTag: 'International Business Management • Supply Chain & Operations',
+        creditBy: 'Crafted by:',
         modalDiscussBtn: 'Discuss This Work',
         contactModalPill: 'Opportunities & Networking',
         contactModalTitle: 'Connect With Kahlan Al-Gabr',
@@ -2790,33 +2872,47 @@
       });
     });
 
-    // ==================== SCROLL REVEALS & COUNTERS ====================
+    // ==================== SCROLL REVEALS & COUNTERS (RE-TRIGGERS ON EVERY SCROLL) ====================
+    function runCounter(counter) {
+      if (counter._rafId) cancelAnimationFrame(counter._rafId);
+      const target = parseInt(counter.dataset.target, 10);
+      const duration = 900;
+      const start = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        counter.textContent = Math.floor(progress * target);
+        if (progress < 1) {
+          counter._rafId = requestAnimationFrame(step);
+        } else {
+          counter.textContent = target;
+          counter._rafId = null;
+        }
+      };
+      counter._rafId = requestAnimationFrame(step);
+    }
+
     const revealEls = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-
           entry.target.querySelectorAll('.count-up').forEach(counter => {
-            if (counter.dataset.animated) return;
-            counter.dataset.animated = 'true';
-            const target = parseInt(counter.dataset.target, 10);
-            const duration = 900;
-            const start = performance.now();
-
-            const step = (now) => {
-              const progress = Math.min((now - start) / duration, 1);
-              counter.textContent = Math.floor(progress * target);
-              if (progress < 1) requestAnimationFrame(step);
-              else counter.textContent = target;
-            };
-            requestAnimationFrame(step);
+            if (counter.dataset.animating !== 'true') {
+              counter.dataset.animating = 'true';
+              runCounter(counter);
+            }
           });
-
-          observer.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove('visible');
+          entry.target.querySelectorAll('.count-up').forEach(counter => {
+            if (counter._rafId) cancelAnimationFrame(counter._rafId);
+            counter.dataset.animating = 'false';
+            counter.textContent = '0';
+          });
         }
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.06 });
 
     revealEls.forEach(el => revealObserver.observe(el));
 
